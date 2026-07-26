@@ -23,6 +23,10 @@ dist/
 *.elf
 *.map
 
+# Local editable firmware checkout and generated validation binaries
+05_Firmware_Development/SlimeVR-Tracker-ESP-BNO086/
+05_Firmware_Development/Artifacts/
+
 # Private/internal project context
 00_Project_Context/
 
