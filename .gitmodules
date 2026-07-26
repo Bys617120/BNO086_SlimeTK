@@ -1,0 +1,3 @@
+[submodule "01_Firmware_Source/SlimeVR-Tracker-ESP-Upstream"]
+	path = 01_Firmware_Source/SlimeVR-Tracker-ESP-Upstream
+	url = https://github.com/SlimeVR/SlimeVR-Tracker-ESP.git

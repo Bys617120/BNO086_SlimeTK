@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite the repository and the upstream sources listed in THIRD_PARTY_NOTICES.md."
+title: "BNO086_SlimeTK: BNO086 SlimeVR Tracker Development Project"
+type: software
+authors:
+  - name: "Bys617120"
+repository-code: "https://github.com/Bys617120/BNO086_SlimeTK"
+url: "https://github.com/Bys617120/BNO086_SlimeTK"
+license: MIT
+version: 0.1.0-dev
+date-released: 2026-07-27
+keywords:
+  - BNO086
+  - SlimeVR
+  - ESP32
+  - IMU
+  - SH-2
+  - SHTP

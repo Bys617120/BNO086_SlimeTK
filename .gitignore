@@ -1,0 +1,36 @@
+# macOS and editor metadata
+.DS_Store
+**/.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Local credentials and environment
+.env
+.env.*
+!.env.example
+credentials.h
+secrets.*
+*.local
+
+# Build artifacts
+.pio/
+.pioenvs/
+.piolibdeps/
+build/
+dist/
+*.bin
+*.elf
+*.map
+
+# Private/internal project context
+00_Project_Context/
+
+# Third-party copyrighted documents retained only for local research
+03_Protocol_Documents/PDF/
+03_Protocol_Documents/Extracted_Text/
+
+# Temporary files
+*.tmp
+*.log
+*~

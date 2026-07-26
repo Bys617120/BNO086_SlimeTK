@@ -1,0 +1,77 @@
+# BNO086_SlimeTK
+
+从零开发的 **BNO086 SlimeVR Wi-Fi 追踪器**项目。
+
+> [!IMPORTANT]
+> 最终硬件必须使用 **BNO086**。BNO085 仅用于参考 BNO08x 系列的协议、既有驱动和开源硬件实现，不是可替代的最终器件。
+
+## 项目目标
+
+本仓库记录从官方 SlimeVR DIY 流程出发，完成以下工作的过程：
+
+- 审计 SlimeVR Tracker ESP 中现有 BNO08x 驱动路径。
+- 在真实 BNO086 上验证现有实现；如有缺口，分层修改或开发驱动。
+- 建立 USB 供电的 ESP32 + BNO086 最小验证平台。
+- 完成协议测试、调试固件、主机日志工具和稳定性测试。
+- 在验证完成后设计正式追踪器 PCB、电源系统、外壳和装配流程。
+
+## 当前状态
+
+项目处于早期工程验证阶段。已完成：
+
+- 锁定 SlimeVR Tracker ESP 上游基线提交。
+- 审计 BNO08x 驱动、传感器抽象层和依赖关系。
+- 建立 SH-2/SHTP 协议资料索引与驱动映射。
+- 建立首轮 BNO086 实验器材采购与来料验收清单。
+
+尚未完成真实 BNO086 硬件兼容性验证，因此本仓库目前**不是可直接量产的成品方案**。
+
+## 仓库结构
+
+```text
+BNO086_SlimeTK/
+├── 01_Firmware_Source/          # 上游固件基线和版本记录
+├── 02_BNO086_Driver_Audit/      # 现有驱动路径与兼容性审计
+├── 03_Protocol_Documents/       # 协议来源索引及项目分析
+├── 04_Hardware_Procurement/     # 首轮实验器材与来料验收
+└── 知识库/                       # 官方资料摘要、案例和实施路线
+```
+
+`00_Project_Context/` 是本地工作上下文，不属于公开仓库。
+
+## 获取上游固件
+
+SlimeVR Tracker ESP 以 Git submodule 方式固定在提交：
+
+`5e680f7cb0912a2de28574fba3530c4bcd99a959`
+
+克隆时使用：
+
+```bash
+git clone --recurse-submodules https://github.com/Bys617120/BNO086_SlimeTK.git
+```
+
+已有克隆可运行：
+
+```bash
+git submodule update --init --recursive
+```
+
+## 文档分发说明
+
+CEVA/Hillcrest 的 BNO08x、SH-2 和 SHTP PDF 及其全文提取仅用于本地研究，未包含在公开仓库中。`03_Protocol_Documents/SOURCE_INDEX.md` 提供原始发布地址、版本和用途，请从权利人或可信来源自行下载。
+
+## 安全提示
+
+- 首轮验证仅使用 USB/受控 3.3 V 电源，不接入锂电池充电系统。
+- 不把 BNO085 当作 BNO086 替代品。
+- 未完成电池保护、充电电流、负载共享和温升审查前，不制造可穿戴电池版本。
+- 本项目按实验性硬件和软件提供，不承担适销性或特定用途保证。
+
+## 许可证与引用
+
+- 本仓库原创内容采用 [MIT License](LICENSE)。
+- 第三方项目、文档和许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+- 学术或项目引用信息见 [CITATION.cff](CITATION.cff)。
+
+SlimeVR、BNO086、CEVA、SparkFun 等名称和商标归各自权利人所有。本项目与这些权利人不存在官方隶属关系，除非来源页面另有明确说明。
