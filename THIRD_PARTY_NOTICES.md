@@ -12,6 +12,22 @@ This repository contains project-written research, plans, and future implementat
 
 The upstream copyright and license files remain inside that submodule. Modifications derived from it must continue to comply with the selected upstream license.
 
+## SlimeNRF Tracker and Receiver
+
+- Tracker project: https://github.com/SlimeVR/SlimeVR-Tracker-nRF
+- Pinned tracker commit: `aa93e5c815b0c236121edc39946bd43afb35bbe7`
+- Receiver project: https://github.com/SlimeVR/SlimeVR-Tracker-nRF-Receiver
+- Pinned receiver commit: `e3d66d5dbf70db47fe0e854fb0b00599bf2c20b3`
+- License: each repository states dual licensing under MIT or Apache-2.0,
+  except where individual files state otherwise.
+- Use here: final nRF52840 Tracker/ESB Receiver firmware baselines, represented
+  by Git submodules under `08_nRF_Firmware_Source/`.
+
+The Nordic nRF Connect SDK and Zephyr dependencies brought in through `west`
+remain separate third-party components with their own licenses. Installed SDKs,
+toolchains, and generated dependency workspaces are not redistributed by this
+repository.
+
 ## SlimeVR documentation
 
 - Project: SlimeVR Docs Site

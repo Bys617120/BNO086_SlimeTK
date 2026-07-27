@@ -1,0 +1,301 @@
+manifest:
+  group-filter:
+  - -doc-internal
+  - -bsec
+  - -dragoon
+  - -find-my
+  - -babblesim
+  - -libmodem
+  - -nrf-802154
+  projects:
+  - name: zephyr
+    url: https://github.com/nrfconnect/sdk-zephyr
+    revision: ff8f0c579eeb896876b6f36aca70c2bbfa756e19
+    west-commands: scripts/west-commands.yml
+  - name: hostap
+    url: https://github.com/nrfconnect/sdk-hostap
+    revision: 2b5c82cd4e833c065075bc239a7bd138d4662e34
+    path: modules/lib/hostap
+  - name: wfa-qt-control-app
+    url: https://github.com/nrfconnect/sdk-wi-fiquicktrack-controlappc
+    revision: d4bc010be69aa89290c5af6767702ff46c1829e5
+    path: modules/lib/wfa-qt-control-app
+    userdata:
+      ncs:
+        upstream-url: https://github.com/Wi-FiQuickTrack/Wi-FiQuickTrack-ControlAppC
+        upstream-sha: 1225729e8d84075f03bf9fc51eee85d84dfb0091
+        compare-by-default: true
+  - name: mcuboot
+    url: https://github.com/nrfconnect/sdk-mcuboot
+    revision: 9b4ae4cbc9e2acf56d904647e2d5c6716d7e567d
+    path: bootloader/mcuboot
+  - name: qcbor
+    url: https://github.com/laurencelundblade/QCBOR
+    revision: 751d36583a9ce1a640900c57e13c9b6b8f3a2ba2
+    path: modules/tee/tf-m/qcbor
+  - name: mbedtls
+    url: https://github.com/nrfconnect/sdk-mbedtls
+    revision: c5115abac477249fab42e61368b8f87c3c9265e1
+    path: modules/crypto/mbedtls
+  - name: oberon-psa-crypto
+    url: https://github.com/nrfconnect/sdk-oberon-psa-crypto
+    revision: d682b30a4498ecbaa8992e909b8d8c31f4988956
+    path: modules/crypto/oberon-psa-crypto
+  - name: nrfxlib
+    url: https://github.com/nrfconnect/sdk-nrfxlib
+    revision: 3b210a24d3bc7ecfc268e0feab6436306b11e7cb
+  - name: trusted-firmware-m
+    url: https://github.com/nrfconnect/sdk-trusted-firmware-m
+    revision: 44bbc980ed6bcc7583d5bf532991f804d8ef0ea6
+    path: modules/tee/tf-m/trusted-firmware-m
+  - name: psa-arch-tests
+    url: https://github.com/nrfconnect/sdk-psa-arch-tests
+    revision: 3da9313e64806d352c519e3205e81cf959067588
+    path: modules/tee/tf-m/psa-arch-tests
+  - name: matter
+    url: https://github.com/nrfconnect/sdk-connectedhomeip
+    revision: bff4a5d92e62f16d37f9c1cc0b49ca82ad291db6
+    path: modules/lib/matter
+    west-commands: scripts/west/west-commands.yml
+    submodules:
+    - path: third_party/nlio/repo
+      name: nlio
+    - path: third_party/nlassert/repo
+      name: nlassert
+    - path: third_party/pigweed/repo
+      name: pigweed
+    - path: third_party/jsoncpp/repo
+      name: jsoncpp
+    userdata:
+      ncs:
+        upstream-url: https://github.com/project-chip/connectedhomeip
+        upstream-sha: 181b0cb14ff007ec912f2ba6627e05dfb066c008
+        compare-by-default: false
+  - name: cjson
+    url: https://github.com/nrfconnect/sdk-cjson
+    revision: c6af068b7f05207b28d68880740e4b9ec1e4b50a
+    path: modules/lib/cjson
+    userdata:
+      ncs:
+        upstream-url: https://github.com/DaveGamble/cJSON
+        upstream-sha: d2735278ed1c2e4556f53a7a782063b31331dbf7
+        compare-by-default: false
+  - name: azure-sdk-for-c
+    url: https://github.com/nrfconnect/azure-sdk-for-c
+    revision: 308c171cb4b5eed266649012a68406487ec81fb2
+    path: modules/lib/azure-sdk-for-c
+    userdata:
+      ncs:
+        upstream-url: https://github.com/Azure/azure-sdk-for-c
+        upstream-sha: adc56bc6138a28b5490bce339a31a2581a072092
+        compare-by-default: false
+  - name: cirrus
+    url: https://github.com/nrfconnect/sdk-mcu-drivers
+    revision: 3873a08377d93a479105a75ac390d3bbcd31d690
+    path: modules/hal/cirrus-logic
+    userdata:
+      ncs:
+        upstream-url: https://github.com/CirrusLogic/mcu-drivers
+        upstream-sha: 1be6ca7253133a21a1e9fe0fbb4656e17d63a936
+        compare-by-default: false
+  - name: openthread
+    url: https://github.com/nrfconnect/sdk-openthread
+    revision: 0e26667136c2c49d42c96b8104ec2e90e8d55e4d
+    path: modules/lib/openthread
+    userdata:
+      ncs:
+        upstream-url: https://github.com/openthread/openthread
+        upstream-sha: c6eaeda5a1c1c5dbb24dce7e027340cb8893a77b
+        compare-by-default: false
+  - name: cmock
+    url: https://github.com/ThrowTheSwitch/cmock
+    revision: f65066f15d8248e6dcb778efb8739904a4512087
+    path: test/cmock
+    submodules: true
+  - name: memfault-firmware-sdk
+    url: https://github.com/memfault/memfault-firmware-sdk
+    revision: 36e2597083b3fee8afe629a3b3441f3d1ebe66ae
+    path: modules/lib/memfault-firmware-sdk
+  - name: bsim
+    url: https://github.com/BabbleSim/bsim_west
+    revision: a88d3353451387ca490a6a7f7c478a90c4ee05b7
+    path: tools/bsim
+  - name: coremark
+    url: https://github.com/eembc/coremark
+    revision: d5fad6bd094899101a4e5fd53af7298160ced6ab
+    path: modules/benchmark/coremark
+    groups:
+    - benchmark
+  - name: canopennode
+    url: https://github.com/zephyrproject-rtos/canopennode
+    revision: dec12fa3f0d790cafa8414a4c2930ea71ab72ffd
+    path: modules/lib/canopennode
+    groups:
+    - optional
+  - name: chre
+    url: https://github.com/zephyrproject-rtos/chre
+    revision: 3b32c76efee705af146124fb4190f71be5a4e36e
+    path: modules/lib/chre
+    groups:
+    - optional
+  - name: lz4
+    url: https://github.com/zephyrproject-rtos/lz4
+    revision: 11b8a1e22fa651b524494e55d22b69d3d9cebcfd
+    path: modules/lib/lz4
+    groups:
+    - optional
+  - name: nanopb
+    url: https://github.com/zephyrproject-rtos/nanopb
+    revision: 7307ce399b81ddcb3c3a5dc862c52d4754328d38
+    path: modules/lib/nanopb
+    groups:
+    - optional
+  - name: tf-m-tests
+    url: https://github.com/zephyrproject-rtos/tf-m-tests
+    revision: c712761dd5391bf3f38033643d28a736cae89a19
+    path: modules/tee/tf-m/tf-m-tests
+    groups:
+    - optional
+  - name: zscilib
+    url: https://github.com/zephyrproject-rtos/zscilib
+    revision: ee3c0c405087e331aad16d167b6e4ec1c3452ba9
+    path: modules/lib/zscilib
+    groups:
+    - optional
+  - name: cmsis
+    url: https://github.com/zephyrproject-rtos/cmsis
+    revision: d1b8b20b6278615b00e136374540eb1c00dcabe7
+    path: modules/hal/cmsis
+    groups:
+    - hal
+  - name: cmsis-dsp
+    url: https://github.com/zephyrproject-rtos/cmsis-dsp
+    revision: d80a49b2bb186317dc1db4ac88da49c0ab77e6e7
+    path: modules/lib/cmsis-dsp
+  - name: cmsis-nn
+    url: https://github.com/zephyrproject-rtos/cmsis-nn
+    revision: e9328d612ea3ea7d0d210d3ac16ea8667c01abdd
+    path: modules/lib/cmsis-nn
+  - name: cmsis_6
+    url: https://github.com/zephyrproject-rtos/CMSIS_6
+    revision: 6dd50439a9b83398ff2ae1376eef0a2a0b95913b
+    path: modules/hal/cmsis_6
+    groups:
+    - hal
+  - name: edtt
+    url: https://github.com/zephyrproject-rtos/edtt
+    revision: b9ca3c7030518f07b7937dacf970d37a47865a76
+    path: tools/edtt
+    groups:
+    - tools
+  - name: fatfs
+    url: https://github.com/zephyrproject-rtos/fatfs
+    revision: 16245c7c41d2b79e74984f49b5202551786b8a9b
+    path: modules/fs/fatfs
+    groups:
+    - fs
+  - name: hal_nordic
+    url: https://github.com/zephyrproject-rtos/hal_nordic
+    revision: a6579483deb33112cc763d05a4a3f8085883c1ac
+    path: modules/hal/nordic
+    groups:
+    - hal
+  - name: hal_st
+    url: https://github.com/zephyrproject-rtos/hal_st
+    revision: 9f81b4427e955885398805b7bca0da3a8cd9109c
+    path: modules/hal/st
+    groups:
+    - hal
+  - name: hal_tdk
+    url: https://github.com/zephyrproject-rtos/hal_tdk
+    revision: 6727477af1e46fa43878102489b9672a9d24e39f
+    path: modules/hal/tdk
+    groups:
+    - hal
+  - name: hal_wurthelektronik
+    url: https://github.com/zephyrproject-rtos/hal_wurthelektronik
+    revision: e3e2797b224fc48fdef1bc3e5a12a7c73108bba2
+    path: modules/hal/wurthelektronik
+    groups:
+    - hal
+  - name: liblc3
+    url: https://github.com/zephyrproject-rtos/liblc3
+    revision: 48bbd3eacd36e99a57317a0a4867002e0b09e183
+    path: modules/lib/liblc3
+  - name: libmetal
+    url: https://github.com/zephyrproject-rtos/libmetal
+    revision: 14f519529a1e4a46aaea6826f5a41d99a3347276
+    path: modules/hal/libmetal
+    groups:
+    - hal
+  - name: littlefs
+    url: https://github.com/zephyrproject-rtos/littlefs
+    revision: 8f5ca347843363882619d8f96c00d8dbd88a8e79
+    path: modules/fs/littlefs
+    groups:
+    - fs
+  - name: loramac-node
+    url: https://github.com/zephyrproject-rtos/loramac-node
+    revision: fb00b383072518c918e2258b0916c996f2d4eebe
+    path: modules/lib/loramac-node
+  - name: lvgl
+    url: https://github.com/zephyrproject-rtos/lvgl
+    revision: 1ed1ddd881c3784049a92bb9fe37c38c6c74d998
+    path: modules/lib/gui/lvgl
+  - name: mipi-sys-t
+    url: https://github.com/zephyrproject-rtos/mipi-sys-t
+    revision: 33e5c23cbedda5ba12dbe50c4baefb362a791001
+    path: modules/debug/mipi-sys-t
+    groups:
+    - debug
+  - name: net-tools
+    url: https://github.com/zephyrproject-rtos/net-tools
+    revision: 986bfeb040df3d9029366de8aea4ce1f84e93780
+    path: tools/net-tools
+    groups:
+    - tools
+  - name: nrf_hw_models
+    url: https://github.com/zephyrproject-rtos/nrf_hw_models
+    revision: 968d55ff22579080466bf2f482596dd6e35361c6
+    path: modules/bsim_hw_models/nrf_hw_models
+  - name: nrf_wifi
+    url: https://github.com/zephyrproject-rtos/nrf_wifi
+    revision: 787eea1a3c8dd13c86214e204a919e6f9bcebf91
+    path: modules/lib/nrf_wifi
+  - name: open-amp
+    url: https://github.com/zephyrproject-rtos/open-amp
+    revision: f7f4d083c7909a39d86e217376c69b416ec4faf3
+    path: modules/lib/open-amp
+  - name: percepio
+    url: https://github.com/zephyrproject-rtos/percepio
+    revision: 49e6dc202aa38c2a3edbafcc2dab85dec6aee973
+    path: modules/debug/percepio
+    groups:
+    - debug
+  - name: picolibc
+    url: https://github.com/zephyrproject-rtos/picolibc
+    revision: 560946f26db075c296beea5b39d99e6de43c9010
+    path: modules/lib/picolibc
+  - name: segger
+    url: https://github.com/zephyrproject-rtos/segger
+    revision: cf56b1d9c80f81a26e2ac5727c9cf177116a4692
+    path: modules/debug/segger
+    groups:
+    - debug
+  - name: tinycrypt
+    url: https://github.com/zephyrproject-rtos/tinycrypt
+    revision: 1012a3ebee18c15ede5efc8332ee2fc37817670f
+    path: modules/crypto/tinycrypt
+    groups:
+    - crypto
+  - name: uoscore-uedhoc
+    url: https://github.com/zephyrproject-rtos/uoscore-uedhoc
+    revision: 54abc109c9c0adfd53c70077744c14e454f04f4a
+    path: modules/lib/uoscore-uedhoc
+  - name: zcbor
+    url: https://github.com/zephyrproject-rtos/zcbor
+    revision: 9b07780aca6fb21f82a241ba386ad9b379809337
+    path: modules/lib/zcbor
+  self:
+    path: nrf
+    west-commands: scripts/west-commands.yml

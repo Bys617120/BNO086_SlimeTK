@@ -27,6 +27,9 @@
 - 建立独立固件开发工作区，并完成 ESP32-WROOM-32 可复现基线编译。
 - 建立 23 项硬件无关的 SHTP/SH-2 协议测试。
 - 确定最终主控强制改为 nRF52840；后续主线切换至 SlimeNRF/Zephyr。
+- 完成 SlimeNRF Tracker 的 `promicro_uf2/nrf52840/i2c` 无修改基线编译。
+- 完成 nRF52840 Dongle Receiver 基线编译，并记录 NCS v3.3.0 USB 栈兼容性覆盖项。
+- 建立首批可移植 C 语言 BNO086 协议代码与主机测试。
 
 尚未完成真实 BNO086 硬件兼容性验证，因此本仓库目前**不是可直接量产的成品方案**。
 
@@ -41,6 +44,9 @@ BNO086_SlimeTK/
 ├── 05_Firmware_Development/     # ESP32 历史基线与对照记录
 ├── 06_Protocol_Tests/           # 硬件无关 SHTP/SH-2 测试
 ├── 07_nRF52840_Migration/       # SlimeNRF/Zephyr 迁移计划与开发记录
+├── 08_nRF_Firmware_Source/      # 锁定的官方 Tracker/Receiver 上游源码
+├── 09_nRF_Firmware_Development/ # 隔离的 Zephyr/NCS 开发与构建记录
+├── 10_BNO086_Driver_Development/ # BNO086 C 协议层、架构与驱动开发
 └── 知识库/                       # 官方资料摘要、案例和实施路线
 ```
 

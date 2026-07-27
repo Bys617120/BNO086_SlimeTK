@@ -1,3 +1,9 @@
 [submodule "01_Firmware_Source/SlimeVR-Tracker-ESP-Upstream"]
 	path = 01_Firmware_Source/SlimeVR-Tracker-ESP-Upstream
 	url = https://github.com/SlimeVR/SlimeVR-Tracker-ESP.git
+[submodule "08_nRF_Firmware_Source/SlimeVR-Tracker-nRF-Upstream"]
+	path = 08_nRF_Firmware_Source/SlimeVR-Tracker-nRF-Upstream
+	url = https://github.com/SlimeVR/SlimeVR-Tracker-nRF.git
+[submodule "08_nRF_Firmware_Source/SlimeVR-Tracker-nRF-Receiver-Upstream"]
+	path = 08_nRF_Firmware_Source/SlimeVR-Tracker-nRF-Receiver-Upstream
+	url = https://github.com/SlimeVR/SlimeVR-Tracker-nRF-Receiver.git
