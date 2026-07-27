@@ -19,6 +19,7 @@
 #define BNO086_SH2_ARVR_STABILIZED_GAME_ROTATION_VECTOR 0x29u
 
 enum bno086_protocol_status {
+	BNO086_PROTOCOL_NO_DATA = 2,
 	BNO086_PROTOCOL_INCOMPLETE = 1,
 	BNO086_PROTOCOL_OK = 0,
 	BNO086_PROTOCOL_INVALID_ARGUMENT = -1,
@@ -87,6 +88,14 @@ struct bno086_quaternion_report {
 
 int bno086_shtp_parse_header(const uint8_t *data, size_t size,
 			     struct bno086_shtp_header *header);
+
+int bno086_shtp_build_transfer(uint8_t *output, size_t capacity,
+			       uint8_t channel, uint8_t sequence,
+			       const uint8_t *cargo, size_t cargo_length,
+			       size_t *transfer_size);
+
+int bno086_shtp_trim_i2c_read(const uint8_t *read_buffer, size_t read_size,
+			      size_t *transfer_size);
 
 int bno086_shtp_reassembler_init(struct bno086_shtp_reassembler *reassembler,
 				 uint32_t timeout_ms);

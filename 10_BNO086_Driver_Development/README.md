@@ -15,6 +15,8 @@ remain free of host-only dependencies so it can be reused by the firmware.
   quaternion parsing.
 - A hardware-independent transport wrapper and scripted fake bus exercise
   truncation, no-data polling, timeout, bus-error, reset, and recovery paths.
+- The first Zephyr adapter performs single-transaction I2C reads/writes,
+  active-low HINT gating, padding removal, and optional reset/BOOT GPIO setup.
 - Host-side C tests use the same golden vectors as `06_Protocol_Tests/`.
 
 ## Host validation
@@ -46,6 +48,11 @@ correctly handle SHTP continuation, channel sequence numbers, reset recovery,
 and bounded buffers.
 
 See `DRIVER_ARCHITECTURE.md` for the integration decision and staged plan.
+See `ZEPHYR_I2C_DESIGN.md` for the official SHTP I2C transaction model and
+the first nRF52840 adapter boundary.
+See `ZEPHYR_ADAPTER_BASELINE.md` for the reproducible NCS v3.1.1 compile result
+and `integration/SlimeNRF_BNO086_sources.cmake` for the temporary Tracker
+source wiring.
 
 ## License and references
 

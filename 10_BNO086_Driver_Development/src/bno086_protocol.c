@@ -56,6 +56,53 @@ int bno086_shtp_parse_header(const uint8_t *data, size_t size,
 	return BNO086_PROTOCOL_OK;
 }
 
+int bno086_shtp_build_transfer(uint8_t *output, size_t capacity,
+			       uint8_t channel, uint8_t sequence,
+			       const uint8_t *cargo, size_t cargo_length,
+			       size_t *transfer_size)
+{
+	if (output == NULL || transfer_size == NULL ||
+	    (cargo == NULL && cargo_length != 0u))
+		return BNO086_PROTOCOL_INVALID_ARGUMENT;
+	if (cargo_length >
+	    BNO086_SHTP_MAX_ENCODED_LENGTH - BNO086_SHTP_HEADER_SIZE)
+		return BNO086_PROTOCOL_INVALID_LENGTH;
+
+	size_t total_length = BNO086_SHTP_HEADER_SIZE + cargo_length;
+	if (total_length > capacity)
+		return BNO086_PROTOCOL_BUFFER_TOO_SMALL;
+
+	write_le16(output, (uint16_t)total_length);
+	output[2] = channel;
+	output[3] = sequence;
+	if (cargo_length > 0u)
+		memcpy(&output[BNO086_SHTP_HEADER_SIZE], cargo, cargo_length);
+	*transfer_size = total_length;
+	return BNO086_PROTOCOL_OK;
+}
+
+int bno086_shtp_trim_i2c_read(const uint8_t *read_buffer, size_t read_size,
+			      size_t *transfer_size)
+{
+	if (read_buffer == NULL || transfer_size == NULL)
+		return BNO086_PROTOCOL_INVALID_ARGUMENT;
+	if (read_size < BNO086_SHTP_HEADER_SIZE)
+		return BNO086_PROTOCOL_INVALID_LENGTH;
+
+	uint16_t encoded_length = read_le16(read_buffer);
+	if (encoded_length == 0u) {
+		*transfer_size = 0u;
+		return BNO086_PROTOCOL_NO_DATA;
+	}
+
+	size_t remaining_length = encoded_length & 0x7fffu;
+	if (remaining_length < BNO086_SHTP_HEADER_SIZE)
+		remaining_length = BNO086_SHTP_HEADER_SIZE;
+	*transfer_size = remaining_length < read_size ? remaining_length
+						      : read_size;
+	return BNO086_PROTOCOL_OK;
+}
+
 static void clear_pending(struct bno086_shtp_reassembler *reassembler)
 {
 	reassembler->pending = false;

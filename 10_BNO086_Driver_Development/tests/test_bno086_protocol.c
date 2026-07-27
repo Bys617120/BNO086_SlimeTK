@@ -32,6 +32,45 @@ static void test_shtp_header(void)
 	assert(bno086_shtp_parse_header(too_short, sizeof(too_short), &header) < 0);
 }
 
+static void test_shtp_builder(void)
+{
+	uint8_t transfer[8];
+	size_t transfer_size = 0u;
+	const uint8_t cargo[] = {0xf9u, 0x00u};
+	const uint8_t expected[] = {0x06u, 0x00u, 0x02u,
+				    0x05u, 0xf9u, 0x00u};
+	assert(bno086_shtp_build_transfer(transfer, sizeof(transfer), 2u, 5u,
+					 cargo, sizeof(cargo),
+					 &transfer_size) == 0);
+	assert(transfer_size == sizeof(expected));
+	assert(memcmp(transfer, expected, sizeof(expected)) == 0);
+	assert(bno086_shtp_build_transfer(transfer, 5u, 2u, 5u, cargo,
+					 sizeof(cargo), &transfer_size) ==
+	       BNO086_PROTOCOL_BUFFER_TOO_SMALL);
+}
+
+static void test_shtp_i2c_padding_trim(void)
+{
+	const uint8_t padded[] = {0x06u, 0x00u, 0x02u, 0x01u,
+				  0xf9u, 0x00u, 0x00u, 0x00u};
+	size_t transfer_size = 0u;
+	assert(bno086_shtp_trim_i2c_read(padded, sizeof(padded),
+					  &transfer_size) == 0);
+	assert(transfer_size == 6u);
+
+	const uint8_t fragmented[] = {0x20u, 0x00u, 0x02u, 0x02u,
+				      1u,    2u,    3u,    4u};
+	assert(bno086_shtp_trim_i2c_read(fragmented, sizeof(fragmented),
+					  &transfer_size) == 0);
+	assert(transfer_size == sizeof(fragmented));
+
+	const uint8_t null_header[4] = {0};
+	assert(bno086_shtp_trim_i2c_read(null_header, sizeof(null_header),
+					  &transfer_size) ==
+	       BNO086_PROTOCOL_NO_DATA);
+	assert(transfer_size == 0u);
+}
+
 static size_t build_transfer(uint8_t *output, uint8_t channel,
 			     uint8_t sequence, bool continuation,
 			     size_t remaining_cargo_length,
@@ -301,6 +340,8 @@ static void test_quaternion(void)
 int main(void)
 {
 	test_shtp_header();
+	test_shtp_builder();
+	test_shtp_i2c_padding_trim();
 	test_shtp_reassembly();
 	test_shtp_sequences();
 	test_shtp_reassembly_errors();

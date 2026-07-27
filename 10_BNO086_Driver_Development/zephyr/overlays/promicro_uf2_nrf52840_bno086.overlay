@@ -1,0 +1,19 @@
+/* SPDX-License-Identifier: MIT */
+/* BNO086 compile/bring-up overlay; reset and BOOT pins remain unassigned. */
+
+&i2c0 {
+	/delete-node/ imu@0;
+
+	imu: imu@4a {
+		compatible = "i2c-device";
+		reg = <0x4a>;
+		status = "okay";
+	};
+};
+
+/ {
+	zephyr,user {
+		/* Existing ProMicro sensor interrupt pin, active-low HINT. */
+		bno086-hint-gpios = <&gpio0 17 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+	};
+};

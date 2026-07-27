@@ -22,6 +22,9 @@ struct fake_bus {
 	struct fake_bus_step steps[FAKE_BUS_MAX_STEPS];
 	size_t step_count;
 	size_t next_step;
+	uint8_t last_write[BNO086_SHTP_TRANSFER_CAPACITY];
+	size_t last_write_size;
+	int write_status;
 };
 
 static int fake_bus_read(void *context, uint8_t *output, size_t capacity,
@@ -45,6 +48,20 @@ static int fake_bus_read(void *context, uint8_t *output, size_t capacity,
 	return BNO086_PROTOCOL_OK;
 }
 
+static int fake_bus_write(void *context, const uint8_t *transfer,
+			  size_t transfer_size)
+{
+	struct fake_bus *bus = context;
+	if (bus == NULL || transfer == NULL ||
+	    transfer_size > sizeof(bus->last_write))
+		return BNO086_TRANSPORT_BUS_ERROR;
+	if (bus->write_status != BNO086_PROTOCOL_OK)
+		return bus->write_status;
+	memcpy(bus->last_write, transfer, transfer_size);
+	bus->last_write_size = transfer_size;
+	return BNO086_PROTOCOL_OK;
+}
+
 static void fake_bus_add(struct fake_bus *bus, int status,
 			 const uint8_t *transfer, size_t transfer_size)
 {
@@ -61,7 +78,9 @@ static void test_scripted_transfer_and_no_data(void)
 				  'h',  'e',  'l',  'l',  'o'};
 	struct fake_bus fake = {0};
 	fake_bus_add(&fake, BNO086_PROTOCOL_OK, packet, sizeof(packet));
-	struct bno086_bus bus = {.context = &fake, .read_transfer = fake_bus_read};
+	struct bno086_bus bus = {.context = &fake,
+				  .read_transfer = fake_bus_read,
+				  .write_transfer = fake_bus_write};
 	struct bno086_transport transport;
 	struct bno086_shtp_message message;
 	assert(bno086_transport_init(&transport, &bus, 100u) == 0);
@@ -71,6 +90,46 @@ static void test_scripted_transfer_and_no_data(void)
 	assert(memcmp(message.cargo, "hello", 5u) == 0);
 	assert(bno086_transport_poll(&transport, 1001u, &message) ==
 	       BNO086_TRANSPORT_NO_DATA);
+}
+
+static void test_writes_use_per_channel_sequences(void)
+{
+	struct fake_bus fake = {0};
+	struct bno086_bus bus = {.context = &fake,
+				  .read_transfer = fake_bus_read,
+				  .write_transfer = fake_bus_write};
+	struct bno086_transport transport;
+	assert(bno086_transport_init(&transport, &bus, 100u) == 0);
+	const uint8_t product_id[] = {0xf9u, 0x00u};
+
+	assert(bno086_transport_write(&transport, 2u, product_id,
+				       sizeof(product_id)) == 0);
+	const uint8_t expected_first[] = {0x06u, 0x00u, 0x02u,
+					  0x00u, 0xf9u, 0x00u};
+	assert(fake.last_write_size == sizeof(expected_first));
+	assert(memcmp(fake.last_write, expected_first,
+		      sizeof(expected_first)) == 0);
+
+	assert(bno086_transport_write(&transport, 2u, product_id,
+				       sizeof(product_id)) == 0);
+	assert(fake.last_write[3] == 1u);
+	assert(bno086_transport_write(&transport, 3u, product_id,
+				       sizeof(product_id)) == 0);
+	assert(fake.last_write[3] == 0u);
+
+	fake.write_status = -1;
+	assert(bno086_transport_write(&transport, 2u, product_id,
+				       sizeof(product_id)) ==
+	       BNO086_TRANSPORT_BUS_ERROR);
+	fake.write_status = 0;
+	assert(bno086_transport_write(&transport, 2u, product_id,
+				       sizeof(product_id)) == 0);
+	assert(fake.last_write[3] == 2u);
+
+	bno086_transport_reset(&transport, true);
+	assert(bno086_transport_write(&transport, 2u, product_id,
+				       sizeof(product_id)) == 0);
+	assert(fake.last_write[3] == 0u);
 }
 
 static void test_truncation_timeout_and_recovery(void)
@@ -164,6 +223,7 @@ static void test_reset_clears_sequence_state(void)
 int main(void)
 {
 	test_scripted_transfer_and_no_data();
+	test_writes_use_per_channel_sequences();
 	test_truncation_timeout_and_recovery();
 	test_bus_error_discards_partial_cargo();
 	test_no_data_poll_expires_partial_cargo();
