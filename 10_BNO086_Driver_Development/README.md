@@ -13,6 +13,8 @@ remain free of host-only dependencies so it can be reused by the firmware.
   continuation reassembly, per-channel sequence validation, timeout recovery,
   Product ID request/response handling, Set Feature encoding, and Q14
   quaternion parsing.
+- A hardware-independent transport wrapper and scripted fake bus exercise
+  truncation, no-data polling, timeout, bus-error, reset, and recovery paths.
 - Host-side C tests use the same golden vectors as `06_Protocol_Tests/`.
 
 ## Host validation
@@ -23,6 +25,13 @@ cc -std=c11 -Wall -Wextra -Werror -pedantic \
   10_BNO086_Driver_Development/src/bno086_protocol.c \
   10_BNO086_Driver_Development/tests/test_bno086_protocol.c \
   -lm -o /tmp/bno086_protocol_test && /tmp/bno086_protocol_test
+
+cc -std=c11 -Wall -Wextra -Werror -pedantic \
+  -I10_BNO086_Driver_Development/include \
+  10_BNO086_Driver_Development/src/bno086_protocol.c \
+  10_BNO086_Driver_Development/src/bno086_transport.c \
+  10_BNO086_Driver_Development/tests/test_bno086_transport.c \
+  -lm -o /tmp/bno086_transport_test && /tmp/bno086_transport_test
 ```
 
 The reassembler owns a 512-byte cargo buffer and performs no dynamic
