@@ -1,5 +1,9 @@
 # Firmware Development Workspace
 
+> Historical comparison baseline: the final product MCU changed to nRF52840 on
+> 2026-07-27. Do not add final-product implementation here; use
+> `07_nRF52840_Migration/` and the pinned SlimeNRF sources instead.
+
 Purpose: maintain an editable BNO086 firmware checkout without modifying the locked upstream baseline in `01_Firmware_Source/SlimeVR-Tracker-ESP-Upstream/`.
 
 ## Local layout

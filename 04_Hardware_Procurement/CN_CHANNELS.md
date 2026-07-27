@@ -5,12 +5,12 @@ Updated: 2026-07-27
 ## Recommended route
 
 1. Buy the first BNO086 breakout modules on Taobao: [item 784660761291](https://item.taobao.com/item.htm?id=784660761291). The inspected listing showed a BNO086-compatible Qwiic breakout at about CNY 113 with shipping included. It is a compatible/replica board, not proven SparkFun original hardware.
-2. Buy ordinary ESP32 development boards and wiring tools through the search links in `PURCHASE_LIST.md`. Choose established electronics sellers, recent reviews with real photos, and listings that state the exact board and USB connector.
+2. Buy ProMicro/nice!nano-compatible nRF52840 tracker boards and an nRF52840 receiver/dongle through the search links in `PURCHASE_LIST.md`. Confirm the exact SoC is nRF52840, not nRF52832, and confirm flash/USB/bootloader behavior.
 3. If cross-validation is needed, buy one official SparkFun SEN-22857 through [LCSC global sourcing](https://so.szlcsc.com/global.html?k=SEN-22857). This is substantially more expensive but offers a higher-confidence reference design.
 
 ## Lower-cost ordering method
 
-- Combine ESP32 boards, breadboards, jumper wires, logic-analyzer clips, and passive components from one or two electronics sellers to reduce shipping.
+- Combine nRF52840 boards, breadboards, jumper wires, logic-analyzer clips, and passive components from one or two electronics sellers to reduce shipping.
 - For the BNO086 module, prioritize exact model confirmation and real photographs over a small price difference.
 - Use platform coupons only if they do not force a different SKU or mixed-model listing.
 - Two inexpensive BNO086 modules are more useful for driver work than one module plus many final-product parts, because they help distinguish software faults from a damaged sample.
